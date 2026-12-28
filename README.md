@@ -25,7 +25,13 @@ Histórico completo em [NOVIDADES.md](NOVIDADES.md).
 
 Você precisa do [Claude Code](https://claude.com/claude-code), de Python 3.9 ou mais novo e de git. Funciona em Mac e Linux. Não precisa de chave de API.
 
-**Versão leve** (recomendada para começar). Lê vídeos que têm legenda, inclusive a automática do YouTube:
+**Baixou o ZIP?** Descompacte e cole no Claude Code:
+
+```
+Instala a skill da pasta youtube-vira-skill que está em Downloads: roda ./install.sh --whisper none e me avisa quando estiver pronta
+```
+
+**Pelo terminal, versão leve** (recomendada para começar). Lê vídeos que têm legenda, inclusive a automática do YouTube:
 
 ```bash
 git clone https://github.com/mandarrari-del/youtube-vira-skill.git
