@@ -1,0 +1,32 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "youtube-to-agent",
+  "owner": {
+    "name": "mandarrari-del",
+    "url": "https://github.com/mandarrari-del"
+  },
+  "metadata": {
+    "description": "Adaptação em português do youtube-to-agent, de Jens Heitmann."
+  },
+  "plugins": [
+    {
+      "name": "youtube-to-agent",
+      "source": "./",
+      "description": "Transforma vídeos do YouTube em uma skill ou agente do Claude Code, com o minuto de cada regra. Adaptação em português do youtube-to-agent, de Jens Heitmann (MIT).",
+      "version": "1.0.1",
+      "author": {
+        "name": "Jens Heitmann",
+        "url": "https://github.com/JensHeitmann"
+      },
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "youtube",
+        "agent",
+        "skill",
+        "transcript",
+        "whisper"
+      ]
+    }
+  ]
+}
