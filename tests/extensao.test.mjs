@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createRequire} from 'node:module';
+const Y=createRequire(import.meta.url)('../extensao/nucleo.js');
+const A='56oBqiDiIfY',B='dQw4w9WgXcQ';
+test('links',()=>{assert.deepEqual(Y.idsDoTexto(`https://www.youtube.com/watch?v=${A}&t=9s\nhttps://youtu.be/${B}?si=x https://youtu.be/${A} texto https://site.com`),[A,B])});
+test('minuto',()=>{assert.equal(Y.minuto(65),'1:05');assert.equal(Y.minuto(3725),'1:02:05')});
+test('sequência não quebra antes de estudar hoje e atravessa o ano',()=>{const h=new Date(2027,0,2);assert.equal(Y.sequencia({'2027-01-01':60,'2026-12-31':90,'2026-12-29':500},h),2);assert.equal(Y.sequencia({'2027-01-02':59},h),0)});
+test('próxima aula segue o módulo atual e depois os outros',()=>{const e=Y.VAZIO();e.modulos=[{id:'a',nome:'A',aulas:[{id:A,feita:false}]},{id:'b',nome:'B',aulas:[{id:B,feita:false}]}];e.ultimo={mod:'b'};assert.equal(Y.proxima(e).aula.id,B);e.modulos[1].aulas[0].feita=true;assert.equal(Y.proxima(e).aula.id,A)});
+test('não repete aula',()=>{const m={aulas:[]};assert.equal(Y.poeAulas(m,[{id:A},{id:A},{id:B}]),2);assert.equal(Y.poeAulas(m,[{id:A}]),0)});
+test('pedido leva links e anotações com minuto',()=>{const e=Y.VAZIO(),m={id:'a',nome:'Low ticket',aulas:[{id:A,titulo:'T1'},{id:B,titulo:'T2'}]};e.notas[B]=[{t:75,texto:'preço\nbaixo'}];const p=Y.pedido(e,m);assert.match(p,/skill sobre "Low ticket"/);assert.ok(p.includes(`watch?v=${A}`));assert.ok(p.includes('- Vídeo 2, 1:15: preço baixo'))});
+test('cópia ruim é recusada e o que é estranho sai',()=>{assert.throws(()=>Y.daCopia('{}'));const e=Y.daCopia(JSON.stringify({modulos:[{nome:'M',aulas:[{id:A},{id:'javascript:1'}]}],notas:{x:[{}]},dias:{ontem:5}}));assert.equal(e.modulos[0].aulas.length,1);assert.deepEqual(e.notas,{});assert.deepEqual(e.dias,{})});

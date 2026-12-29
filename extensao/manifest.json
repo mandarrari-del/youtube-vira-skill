@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube vira skill: Meus estudos",
+  "version": "1.10.0",
+  "description": "Organize vídeos do YouTube em módulos, anote com o minuto certo e transforme tudo em uma skill do Claude.",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "48": "icones/48.png",
+    "128": "icones/128.png"
+  },
+  "action": {
+    "default_title": "Abrir ou esconder Meus estudos",
+    "default_icon": {
+      "48": "icones/48.png",
+      "128": "icones/128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "nucleo.js",
+        "fonte.js",
+        "painel.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8871/*"
+  ],
+  "background": {
+    "service_worker": "fundo.js"
+  }
+}

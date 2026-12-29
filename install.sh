@@ -211,12 +211,14 @@ fi
 
 cat <<'DONE'
 
-Done. Open your coding agent in any project and say:
+Pronto. Feche e abra o Claude Code e escreva:
 
-    Turn this video into a skill: https://www.youtube.com/watch?v=...
+    Transforme este vídeo em uma skill: https://www.youtube.com/watch?v=...
 
-or hand it a playlist or a channel and ask for an agent. It will read the videos,
-write a cited core, and ask whether you want a skill or an agent.
+Para usar o painel dentro do YouTube:
 
-Remove everything later with:  install.sh --uninstall
+    1. Carregue a pasta "extensao" em chrome://extensions
+    2. Ligue o leitor: bash leitor/iniciar.command
+
+Para remover tudo: ./install.sh --uninstall
 DONE

@@ -21,3 +21,6 @@ corpus/
 .env
 .env.*
 cookies.txt
+
+# conta do Claude usada pelo leitor neste computador
+leitor/conta.local
