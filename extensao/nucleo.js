@@ -1,6 +1,6 @@
 // Regras do painel, sem tela: dá para testar com `node --test tests/extensao.test.mjs`.
 const YVS = (() => {
-  const VAZIO = () => ({ v: 1, modulos: [], notas: {}, dias: {}, ultimo: null, cfg: { meta: 30, inicio: true, painel: true, sozinho: true, tema: 'auto' } });
+  const VAZIO = () => ({ v: 1, modulos: [], notas: {}, dias: {}, ultimo: null, cfg: { meta: 30, painel: true, sozinho: true, tema: 'auto' } });
   const novoId = () => Math.random().toString(36).slice(2, 10);
 
   const idDoVideo = (txt) => {

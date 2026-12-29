@@ -12,6 +12,7 @@ Grátis, em português e sem chave de API. Usa o Claude Code que você já tem n
 
 | Data | O que chegou | Onde |
 | --- | --- | --- |
+| 29/12/2026 | **Extensão Meus estudos 1.10.1**: a página inicial do YouTube volta a ser só do YouTube, e o painel aparece quando você abre um vídeo | [extensao/](extensao) · [Novidades](NOVIDADES.md) |
 | 28/12/2026 | **Extensão Meus estudos 1.10**: lê o vídeo sozinha, faz mapa mental, relatório em PDF, imagens do vídeo e cria a skill sem sair do YouTube | [extensao/](extensao) · [leitor/](leitor) · [Instalar](#instalar) |
 | 28/12/2026 | Lançamento: guia em português, pedidos prontos e skill que responde em português | [SKILL.md](skills/youtube-to-agent/SKILL.md) · [Pedidos prontos](docs/pedidos-prontos.md) |
 
@@ -154,7 +155,7 @@ Rode `bash leitor/iniciar.command` na pasta do projeto e deixe a janela aberta. 
 
 <details><summary><b>Fechei o painel. Como volto?</b></summary>
 
-Clique em **Abrir Meus estudos**, no canto de baixo do YouTube, ou no ícone da extensão.
+No vídeo, clique em **Abrir Meus estudos**, no canto de baixo. Em qualquer página do YouTube, o ícone da extensão também abre.
 </details>
 
 <details><summary><b>Como atualizo?</b></summary>

@@ -1,5 +1,9 @@
 # Novidades
 
+## 29/12/2026 · Meus estudos 1.10.1
+
+- A página inicial do YouTube volta a ser só do YouTube. O painel aparece quando você abre um vídeo, e o Meus estudos abre pelo ícone da extensão ou pelo botão do painel.
+
 ## 28/12/2026 · Meus estudos 1.10
 
 - Extensão do Chrome em `extensao/`: módulos, próxima aula, meta diária, sequência e anotações com o minuto.

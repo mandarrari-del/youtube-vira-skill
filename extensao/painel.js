@@ -146,16 +146,16 @@ input[type=checkbox]{appearance:none;width:20px;height:20px;min-height:0;padding
     const chave = (k, nome, conta) => { const c = h('input', { type: 'checkbox', className: 'liga', checked: E.cfg[k], ariaLabel: nome, onchange: () => { const v = c.checked; muda((e) => { e.cfg[k] = v; }); } }); c.setAttribute('role', 'switch'); const l = linha(nome, conta, c); l.onclick = (ev) => { if (ev.target !== c) c.click(); }; l.style.cursor = 'pointer'; return l; };
     const grupo = (nome, ...l) => h('section', {}, h('h3', {}, nome), h('div', { className: 'ops' }, l));
     return h('div', { className: 'aj' },
-      grupo('Vídeos', chave('sozinho', 'Ler cada vídeo sozinho', 'Começa quando você abre o vídeo. Usa um pouco do seu plano do Claude.'), chave('inicio', 'Meus estudos na página inicial', 'Aparece no lugar dos vídeos sugeridos.')),
+      grupo('Vídeos', chave('sozinho', 'Ler cada vídeo sozinho', 'Começa quando você abre o vídeo. Usa um pouco do seu plano do Claude.')),
       grupo('Painel', linha('Cor', '', tema), linha('Meta por dia', '', h('input', { type: 'number', min: 5, max: 600, value: E.cfg.meta, ariaLabel: 'Meta por dia, em minutos', onchange: (ev) => { const v = Math.min(600, Math.max(5, +ev.target.value || 30)); muda((e) => { e.cfg.meta = v; }); } }), 'min')),
       grupo('Seus dados', linha('Cópia de segurança', 'Baixe antes de remover a extensão, porque remover apaga tudo.', h('button', { onclick: () => { const u = URL.createObjectURL(new Blob([JSON.stringify(E, null, 1)], { type: 'application/json' })); h('a', { href: u, download: `meus-estudos-${dia()}.json` }).click(); setTimeout(() => URL.revokeObjectURL(u), 1000); } }, 'Baixar'), h('button', { onclick: () => arq.click() }, 'Trazer de volta'), arq),
         linha('Versão ' + chrome.runtime.getManifest().version, '', h('button', { onclick: () => { chrome.runtime.sendMessage({ rota: 'recarregar' }).catch(() => {}); setTimeout(() => location.reload(), 1200); } }, 'Atualizar extensão'))));
   }
   const botaoCor = (so) => { const t = claro() ? 'Versão preta' : 'Versão branca'; return h('button', { className: 'cor' + (so ? ' x ic' : ''), title: t, ariaLabel: t, onclick: () => { const v = claro() ? 'escuro' : 'claro'; muda((e) => { e.cfg.tema = v; }); } }, ic(claro() ? 'lua' : 'sol'), !so && t); };
-  // Esconder nunca é sair: o botão "Abrir Meus estudos" fica no canto e o ícone da extensão também reabre.
+  // Esconder nunca é sair: no vídeo fica o botão "Abrir Meus estudos" e, em qualquer página, o ícone da extensão reabre.
   const ajusta = (k, v) => { E.cfg[k] = v; pinta(); return muda((e) => { e.cfg[k] = v; }); };
   const mostra = () => { if (location.pathname === '/') { vista = 'aberto'; pinta(); } else { E.cfg.mini = false; ajusta('painel', true); } };
-  const esconde = () => { const dica = () => avisa('Painel escondido. Para voltar, clique em Abrir Meus estudos, no canto de baixo.'); if (location.pathname === '/') { vista = 'fechado'; pinta(); dica(); } else { ajusta('painel', false); dica(); } };
+  const esconde = () => { const dica = () => avisa('Painel escondido. Para voltar, clique em Abrir Meus estudos, no canto de baixo.'); if (location.pathname === '/') { vista = ''; pinta(); avisa('Para voltar aos seus estudos, clique no ícone da extensão.'); } else { ajusta('painel', false); dica(); } };
   const pil = () => h('button', { className: 'pil', onclick: mostra }, ic('volta'), 'Abrir Meus estudos');
   chrome.runtime.onMessage.addListener((m) => {
     if (!m?.alterna) return; if (location.pathname !== '/' && !atual()) { location.href = 'https://www.youtube.com/#estudos'; return; }
@@ -431,7 +431,7 @@ input[type=checkbox]{appearance:none;width:20px;height:20px;min-height:0;padding
     if (atual()) carregaIA(atual()); E.modulos.forEach((m) => carregaSkill(m.id));
     const topo = sombra.querySelector('.home')?.scrollTop || 0, topoLado = sombra.querySelector('.lado')?.scrollTop || 0, foco = sombra.activeElement, av = sombra.querySelector('.av'), id = atual();
     const ini = location.pathname === '/'; let tela = null;
-    if (ini) { const on = vista === 'aberto' || (vista !== 'fechado' && (E.cfg.inicio || location.hash === '#estudos')); tela = on ? inicio() : pil(); }
+    if (ini) tela = vista === 'aberto' ? inicio() : null; // a página inicial é do YouTube: os estudos só abrem a pedido
     else if (id) tela = E.cfg.painel ? lado(id) : pil();
     else if (location.pathname === '/playlist') tela = h('button', { className: 'pil', onclick: importa }, 'Importar playlist para os estudos');
     const mp = (mapa || folha) && (sombra.querySelector('.mapa') || (mapa ? telaMapa() : telaFolha())), topoMapa = mp?.scrollTop || 0; // o mapa aberto não é refeito
@@ -455,8 +455,13 @@ input[type=checkbox]{appearance:none;width:20px;height:20px;min-height:0;padding
   let solta = false;
   const viva = () => { try { return !!chrome.runtime?.id; } catch { return false; } };
   const confere = () => { if (solta || viva()) return; solta = true; raiz.replaceChildren(h('div', { className: 'lado', role: 'alert', style: 'padding:20px' }, h('h3', {}, 'A extensão foi atualizada'), h('p', {}, 'Recarregue a página para continuar. Seus estudos estão salvos.'), h('button', { className: 'p', onclick: () => location.reload() }, ic('refaz'), 'Recarregar página'))); };
-  let url = location.href;
-  const chegou = () => { if (url !== location.href) { url = location.href; vista = ''; mapa = folha = mapaAbertos = null; rasc.value = ''; perg.value = ''; nm.value = ''; escolha = null; guardando = false; velho = [visto, Date.now()]; pinta(); } if (tituloAgora() !== visto) { visto = tituloAgora() || visto; pinta(); } };
+  // O #estudos é um pedido de uma vez só: abre e sai do endereço, para o botão voltar não cair nesta tela de novo.
+  const pedeInicio = () => { if (location.pathname === '/' && location.hash === '#estudos') { vista = 'aberto'; history.replaceState(history.state, '', '/' + location.search); } };
+  pedeInicio(); let url = location.href;
+  const fechaInicio = () => { if (vista) { vista = ''; pinta(); } };
+  document.addEventListener('click', (e) => { if (e.target.closest?.('a[href="/"]')) fechaInicio(); }, true); // logo e "Início" do YouTube
+  addEventListener('pageshow', (e) => { if (e.persisted) fechaInicio(); });
+  const chegou = () => { if (url !== location.href) { if (location.pathname !== '/' || new URL(url).pathname !== '/') vista = ''; pedeInicio(); url = location.href; mapa = folha = mapaAbertos = null; rasc.value = ''; perg.value = ''; nm.value = ''; escolha = null; guardando = false; velho = [visto, Date.now()]; pinta(); } if (tituloAgora() !== visto) { visto = tituloAgora() || visto; pinta(); } };
   // Abriu um vídeo e ficou nele por 4 segundos: a leitura começa sozinha, uma vez por vídeo. Painel fechado no X ou aba escondida não gasta nada.
   let naTela = null, desde = 0; const ja = new Set();
   async function sozinho() {
